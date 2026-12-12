@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>福岡之旅 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, family trip of ten, easy to read for elders
+   IDEA a railway line map: each day is a station on one line from 高雄 back to 高雄
+   PICTURE the route line band at the top, stations link to each day
+   COLOUR white ground, Hakata indigo, torii vermilion accent; night is deep navy
+   TYPE Noto Sans TC 900 display + Noto Sans TC text
+   LAYOUT laptop: indigo band with title + line across; then days as hanging-time lists; phone: same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14161c,#e9ecf4);--soft:light-dark(#5a6070,#a4abbd);--ind:light-dark(#1d3b8f,#8fa8ff);--band:light-dark(#1d3b8f,#16224a);--ver:light-dark(#d9421b,#ff7a52);--line:light-dark(#dfe3ec,#283149);--tint:light-dark(#f2f4fa,#151c2e);--ok:light-dark(#1d7a46,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--ind)}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.hero h1{font-size:clamp(34px,5.5vw,52px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.hero p{margin:0;font-size:17px;color:#d8e0ff}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;color:#fff}
+.hero .facts b{color:#ffd2c2;font-weight:700;margin-right:6px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:34px;position:relative}
+.route::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:13px;height:6px;border-radius:3px;background:#fff}
+.stop{position:relative;text-align:center;text-decoration:none;color:#fff;padding-top:36px}
+.stop::before{content:"";position:absolute;left:50%;top:4px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--band);border:6px solid #fff}
+.stop.day::before{background:var(--ver);border-color:#fff}
+.stop .d{display:block;font-weight:900;font-size:15px}
+.stop .n{display:block;font-size:13px;color:#d8e0ff;line-height:1.35;padding-inline:2px}
+.stop:hover .n{color:#fff;text-decoration:underline}
+nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.days .wrap{display:flex;gap:8px;flex-wrap:wrap}
+nav.days a{padding:7px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+nav.days a:hover{border-color:var(--ind);color:var(--ind)}
+.day{border-bottom:1px solid var(--line)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:6px}
+.dhead h2{margin:0;font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.dhead h2 small{display:block;font-size:15px;font-weight:700;color:var(--ver);letter-spacing:0;margin-bottom:4px}
+.routebtn{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--ind);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.routebtn:hover{background:var(--ind);color:var(--bg)}
+.plan{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:28px 0 12px;padding-top:16px;border-top:3px solid var(--ind)}
+.plan h3{margin:0;font-size:21px;font-weight:900;line-height:1.3}
+.lead{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.note{background:var(--tint);border-left:4px solid var(--ver);padding:10px 14px;margin:0 0 18px;border-radius:0 8px 8px 0;font-size:15px}
+ol.sched{list-style:none;margin:0;padding:0}
+ol.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+ol.sched li:first-child{border-top:0}
+.t{font-weight:900;font-size:20px;color:var(--ind);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.what b{font-size:17px;font-weight:700;display:block;line-height:1.4}
+.what span{color:var(--soft);font-size:15px;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.todo{background:color-mix(in srgb,var(--ver) 15%,transparent);color:var(--ver)}
+.maps{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.map{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;padding:6px 11px;border-radius:8px;background:var(--tint);color:var(--ind)}
+.map:hover{background:var(--ind);color:var(--bg)}
+.map svg{width:14px;height:14px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}
+.opt:hover{border-color:var(--ind)}
+.opt b{display:block;font-size:16px}
+.opt span{font-size:14px;color:var(--ind);font-weight:700}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:900}
+.card p,.card ul{margin:0;font-size:15px}
+.card ul{padding-left:1.1em}
+.card li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:14px}
+td.nw{white-space:nowrap}
+h2.sec{font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+footer{color:var(--soft);font-size:13px}
+@media(max-width:700px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.route::before{display:none}.stop{padding-top:30px}.stop::before{top:0}}
+@media(max-width:600px){ol.sched li{grid-template-columns:3.6em minmax(0,1fr)}.maps{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap}.t{font-size:17px}table{font-size:13px}th,td{padding:6px 4px}}
+@media print{
+:root{color-scheme:light}
+@page{size:A4;margin:12mm}
+body{font-size:13px}
+nav.days,body::before{display:none}
+.hero,.stop::before,.tag,.map,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.band{padding:14px 0}
+.hero{padding:18px 20px;margin:0}
+.day{break-before:page;border:0}
+#d1{break-before:auto}
+#info{break-before:page}
+ol.sched li{break-inside:avoid;padding:9px 0}
+.card{break-inside:avoid}
+.t{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>福岡之旅 2027</h1>
+    <p>1/17（日）– 1/21（四）・5 天 4 夜</p>
+    <div class="facts">
+      <span><b>去程</b>BR120 15:30 高雄 → 18:55 福岡</span>
+      <span><b>回程</b>BR119 19:55 福岡 → 22:00 高雄</span>
+      <span><b>住宿</b>Hotel JAL City 福岡天神（4 晚）</span>
+    </div>
+    <div class="route" id="route"></div>
+  </div>
+</header>
+
+<nav class="days"><div class="wrap" id="nav"></div></nav>
+
+<main id="days"></main>
+
+<section class="band" id="info">
+  <div class="wrap">
+    <h2 class="sec">實用資訊</h2>
+    <div class="info">
+      <div class="card">
+        <h3>航班（長榮，訂位 OK）</h3>
+        <div class="scroll"><table>
+          <tr><th>日期</th><th>航班</th><th>時間</th></tr>
+          <tr><td class="nw">1/17（日）</td><td class="nw">BR120</td><td>15:30 高雄小港 → 18:55 福岡</td></tr>
+          <tr><td class="nw">1/21（四）</td><td class="nw">BR119</td><td>19:55 福岡 → 22:00 高雄小港</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>飯店</h3>
+        <p><b>Hotel JAL City 福岡天神</b><br>ホテルJALシティ福岡 天神<br>福岡市中央区大名 2-12-5<br>地鐵「赤坂」站 3 號出口步行約 1 分；天神站步行約 9 分<br>Check-in 15:00・Check-out 11:00</p>
+        <p style="margin-top:8px"><a class="map" id="hotelmap" href="#">Google Map</a></p>
+      </div>
+      <div class="card">
+        <h3>天神口袋名單（咖啡、麵包、逛街）</h3>
+        <div class="opts" id="pocket"></div>
+      </div>
+      <div class="card">
+        <h3>交通小提醒</h3>
+        <ul>
+          <li>地鐵、西鐵、JR 都能刷 IC 卡；iPhone 可在錢包加 Suica 或 PASMO。</li>
+          <li>機場 ↔ 飯店：地鐵空港線福岡空港站到「赤坂」站約 13 分，不用轉車。國際線要先搭免費接駁巴士到國內線航廈。</li>
+          <li>行李多時可分車搭計程車，到機場約 20–25 分。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>緊急聯絡</h3>
+        <ul>
+          <li>報警 110・救護車／消防 119</li>
+          <li>台北駐大阪經濟文化辦事處福岡分處：092-734-2810（福岡市中央区桜坂 3-12-42，平日 09:00–18:00）</li>
+          <li>急難救助 24 小時：090-1922-9740（車禍、搶劫、生命危險）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">時間為建議安排，可依當天狀況調整。點「Google Map」會開啟地圖搜尋或路線。</div></footer>
+
+<script>
+{
+const pin='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const go='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
+const dir=(a,b,mode)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+(mode?'&travelmode='+mode:'');
+const multi=stops=>'https://www.google.com/maps/dir/'+stops.map(encodeURIComponent).join('/');
+const HOTEL='ホテルJALシティ福岡 天神';
+document.getElementById('hotelmap').href=q(HOTEL);
+document.getElementById('hotelmap').innerHTML=pin+' Google Map';
+
+const days=[
+{id:'d1',date:'1/17（日）',name:'抵達福岡',short:'抵達',
+ lead:'晚上才落地，到飯店放好行李後，出門吃一頓就好。',
+ route:['福岡空港 国際線ターミナル',HOTEL],
+ items:[
+  {t:'13:30',b:'高雄小港機場國際線集合',s:'長榮櫃台報到、託運行李',m:[['地圖',q('高雄國際機場 國際線航廈')]]},
+  {t:'15:30',b:'BR120 起飛',s:'飛行約 2 小時 25 分（台灣時間比日本慢 1 小時）'},
+  {t:'18:55',b:'抵達福岡機場國際線航廈',s:'入境、領行李，約 19:40 出關',m:[['地圖',q('福岡空港 国際線ターミナル')]]},
+  {t:'19:45',b:'前往飯店',s:'搭免費接駁巴士到國內線航廈 → 地鐵空港線直達「赤坂」站（約 13 分）；或搭計程車直達',m:[['路線',dir('福岡空港 国際線ターミナル',HOTEL,'transit'),1]]},
+  {t:'20:30',b:'Check-in Hotel JAL City 福岡天神',s:'赤坂站 3 號出口步行約 1 分',m:[['地圖',q(HOTEL)]]},
+  {t:'21:00',b:'晚上四選一',s:'大家當天看體力決定，都在天神附近',opts:[['一蘭拉麵','一蘭 天神西通り店'],['ShinShin 拉麵','博多らーめん ShinShin 天神本店'],['鳥貴族','鳥貴族 天神'],['唱歌','カラオケ 天神']]}
+ ]},
+{id:'d2',date:'1/18（一）',name:'太宰府・柳川',short:'太宰府柳川',
+ lead:'全程搭西鐵電車，車票建議在西鐵福岡（天神）站買「太宰府・柳川観光きっぷ」（電車＋柳川遊船套票）。',
+ route:[HOTEL,'太宰府天満宮','柳川 川下り','薬院駅'],
+ items:[
+  {t:'08:30',b:'飯店出發，走到西鐵福岡（天神）站',s:'步行約 10 分，在站內買套票',m:[['地圖',q('西鉄福岡(天神)駅')]]},
+  {t:'08:50',b:'西鐵電車往太宰府',s:'天神大牟田線到「二日市」轉太宰府線，約 30–40 分',m:[['路線',dir('西鉄福岡(天神)駅','西鉄太宰府駅','transit'),1]]},
+  {t:'09:30',b:'太宰府天滿宮',s:'參道吃梅枝餅；隈研吾設計的木條星巴克也在參道上',m:[['天滿宮',q('太宰府天満宮')],['星巴克',q('スターバックス 太宰府天満宮表参道店')]]},
+  {t:'12:00',b:'西鐵往柳川',s:'太宰府 → 二日市 → 西鐵柳川，約 50 分',m:[['路線',dir('西鉄太宰府駅','西鉄柳川駅','transit'),1]]},
+  {t:'13:00',b:'午餐：柳川鰻魚蒸籠飯',s:'柳川名物；人多建議先打電話訂位',m:[['地圖',q('元祖本吉屋 柳川')]]},
+  {t:'14:30',b:'柳川遊船',s:'船夫撐篙遊水道約 60–70 分；冬天有船上暖桌「こたつ舟」',m:[['地圖',q('柳川 川下り 乗船場')]]},
+  {t:'16:30',b:'西鐵柳川 → 西鐵藥院',s:'特急約 45 分，藥院就在天神前一站',m:[['路線',dir('西鉄柳川駅','西鉄薬院駅','transit'),1]]},
+  {t:'18:00',b:'晚餐：藥院燒肉',tag:['todo','待訂位'],s:'吃完搭地鐵或計程車回飯店',m:[['地圖',q('薬院焼肉 福岡')]]}
+ ]},
+{id:'d3',date:'1/19（二）',name:'二選一：門司港 或 由布院・別府',short:'二選一',
+ lead:'兩個方案選一個，出發前再決定。',
+ plans:[
+ {title:'方案 A：門司港・下關（自己搭 JR）',
+  note:'週二唐戶市場沒有壽司攤（週五至週日才有），午餐改在門司港吃燒咖哩。冬天也沒有潮風號觀光小火車。',
+  route:['博多駅','門司港駅','唐戸市場','博多駅'],
+  items:[
+  {t:'08:30',b:'博多站集合',s:'從飯店搭地鐵到博多站約 10 分',m:[['地圖',q('博多駅')]]},
+  {t:'08:45',b:'JR 往門司港',s:'鹿兒島本線快速約 1.5 小時；想快一點可搭新幹線到小倉（約 15 分）再轉普通車（約 13 分）',m:[['路線',dir('博多駅','門司港駅','transit'),1]]},
+  {t:'10:15',b:'門司港站',s:'大正時代的木造車站，國家重要文化財',m:[['地圖',q('門司港駅')]]},
+  {t:'10:45',b:'門司港懷舊區散步',s:'舊門司三井俱樂部、舊大阪商船、藍翼門司吊橋（每天定時開合）、門司港懷舊展望室',m:[['三井俱樂部',q('旧門司三井倶楽部')],['藍翼吊橋',q('ブルーウィングもじ')],['展望室',q('門司港レトロ展望室')]]},
+  {t:'12:00',b:'午餐：門司港燒咖哩',s:'門司港名物，懷舊區內很多家',m:[['地圖',q('門司港 焼きカレー')]]},
+  {t:'13:30',b:'關門汽船到下關唐戶',s:'渡海約 5 分',m:[['碼頭',q('関門汽船 門司港桟橋')]]},
+  {t:'13:45',b:'唐戶市場、赤間神宮',s:'市場逛海鮮、河豚；赤間神宮是紅白色的龍宮造型神社',m:[['唐戶市場',q('唐戸市場')],['赤間神宮',q('赤間神宮')]]},
+  {t:'15:30',b:'回門司港',s:'搭船回去；或搭巴士到「御裳川」，從關門隧道人行道走海底約 780 公尺回九州',m:[['隧道人行道',q('関門トンネル人道 下関側入口')]]},
+  {t:'17:00',b:'JR 回博多',s:'約 1.5 小時',m:[['路線',dir('門司港駅','博多駅','transit'),1]]},
+  {t:'19:00',b:'晚餐',s:'回博多後自由選擇'}
+ ]},
+ {title:'方案 B：由布院＋別府一日遊（報名當地一日團）',
+  note:'在 KKday、Klook 等平台報名，博多出發、遊覽車接送，不用自己轉車。以下時間只是大概，集合地點和時間依報名的行程為準；人多建議提早訂。',
+  route:['博多駅','湯の坪街道','金鱗湖','海地獄','博多駅'],
+  items:[
+  {t:'約 08:00',b:'博多集合上車',s:'集合地點依報名的行程',m:[['博多站',q('博多駅')]]},
+  {t:'約 10:30',b:'由布院：湯之坪街道、金鱗湖',s:'溫泉小鎮，街上有甜點、雜貨小店；金鱗湖冬天早上常有霧氣',m:[['湯之坪街道',q('湯の坪街道')],['金鱗湖',q('金鱗湖')]]},
+  {t:'約 13:30',b:'別府地獄巡禮',s:'看溫泉噴氣的「地獄」：海地獄是鈷藍色、血池地獄是紅色；可吃溫泉蒸布丁',m:[['海地獄',q('海地獄 別府')],['血池地獄',q('血の池地獄')]]},
+  {t:'約 18:30',b:'回到博多',s:'晚餐自由選擇'}
+ ]}
+ ]},
+{id:'d4',date:'1/20（三）',name:'天神・博多',short:'天神博多',
+ lead:'市區購物＋神社，景點都在地鐵一兩站內。',
+ route:['天神地下街','櫛田神社','キャナルシティ博多'],
+ items:[
+  {t:'09:00',b:'早餐：天神麵包店二選一',s:'買了可以邊走邊吃',opts:[['Pain Stock Tenjin','Pain Stock Tenjin'],['The Full Full','The Full Full 天神']]},
+  {t:'10:00',b:'天神地下街',s:'歐風石板地下街，服飾雜貨、甜點；裡面有 Sanrio 專賣店和 BOUL\'ANGE 麵包店',m:[['地下街',q('天神地下街')],['Sanrio',q('Sanrio Tenjin Chikagai')],["BOUL'ANGE",q("BOUL'ANGE 天神地下街店")]]},
+  {t:'12:00',b:'午餐：敘敘苑',tag:['ok','已訂位'],s:'分店依訂位資料為準',m:[['地圖',q('叙々苑 福岡')]]},
+  {t:'14:00',b:'櫛田神社',s:'博多總鎮守，境內有博多祇園山笠的大型裝飾山車；地鐵中洲川端或祇園站步行',m:[['地圖',q('櫛田神社 福岡')]]},
+  {t:'15:00',b:'Canal City 博多',s:'大型購物中心，中庭有噴水秀；走路約 5 分',m:[['地圖',q('キャナルシティ博多')]]},
+  {t:'晚上',b:'自由',s:'可去中洲河邊的屋台',m:[['地圖',q('中洲 屋台')]]}
+ ]},
+{id:'d5',date:'1/21（四）',name:'自由活動・回程',short:'回程',
+ lead:'白天自由活動，16:00 回飯店集合。',
+ route:[HOTEL,'福岡空港 国際線ターミナル'],
+ items:[
+  {t:'11:00',b:'退房，行李寄放飯店櫃台',s:'Check-out 11:00 前'},
+  {t:'自由',b:'天神逛街＋咖啡甜點',s:'推薦天神 PARCO，旁邊還有岩田屋、大丸、Solaria Plaza；逛累了去喝咖啡、吃甜甜圈',m:[['PARCO',q('福岡PARCO')],['岩田屋',q('岩田屋本店')]],opts:[['藍瓶咖啡','藍瓶咖啡 福岡天神店'],["I'm donut?","I'm donut? 福岡店"]]},
+  {t:'16:00',b:'飯店集合，取行李',s:'請準時'},
+  {t:'16:15',b:'前往機場',s:'赤坂站搭地鐵空港線直達福岡空港站（約 13 分）→ 接駁巴士到國際線；或搭計程車',m:[['路線',dir(HOTEL,'福岡空港 国際線ターミナル','transit'),1]]},
+  {t:'17:00',b:'國際線航廈報到',s:'長榮櫃台，託運、出境'},
+  {t:'19:55',b:'BR119 起飛',s:'22:00 抵達高雄小港'}
+ ]}
+];
+
+const stops=[['1/17','高雄出發',null]].concat(days.map(d=>[d.date.slice(0,4),d.name,d.id])).concat([['1/21','回高雄',null]]);
+document.getElementById('route').innerHTML=stops.map(s=>s[2]
+  ?`<a class="stop day" href="#${s[2]}"><span class="d">${esc(s[0])}</span><span class="n">${esc(s[1])}</span></a>`
+  :`<div class="stop"><span class="d">${esc(s[0])}</span><span class="n">${esc(s[1])}</span></div>`).join('');
+document.getElementById('nav').innerHTML=days.map(d=>`<a href="#${d.id}">${esc(d.date.slice(0,4))} ${esc(d.short)}</a>`).join('')+'<a href="#info">資訊</a>';
+
+const pocket=[['藍瓶咖啡','咖啡','藍瓶咖啡 福岡天神店'],['Pain Stock Tenjin','麵包','Pain Stock Tenjin'],['Sanrio','周邊商店・天神地下街','Sanrio Tenjin Chikagai'],["BOUL'ANGE",'麵包・天神地下街',"BOUL'ANGE 天神地下街店"],["I'm donut?",'甜甜圈',"I'm donut? 福岡店"],['The Full Full','麵包','The Full Full 天神']];
+document.getElementById('pocket').innerHTML=pocket.map(p=>`<a class="opt" href="${esc(q(p[2]))}" target="_blank" rel="noopener"><b>${esc(p[0])}</b><span>${esc(p[1])}・Google Map</span></a>`).join('');
+const li=i=>`<li>
+    <div class="t">${esc(i.t)}</div>
+    <div class="what"><b>${esc(i.b)}${i.tag?`<span class="tag ${i.tag[0]}">${esc(i.tag[1])}</span>`:''}</b>${i.s?`<span>${esc(i.s)}</span>`:''}
+      ${i.opts?`<div class="opts">${i.opts.map(o=>`<a class="opt" href="${esc(q(o[1]))}" target="_blank" rel="noopener"><b>${esc(o[0])}</b><span>Google Map</span></a>`).join('')}</div>`:''}
+    </div>
+    <div class="maps">${(i.m||[]).map(mbtn).join('')}</div>
+  </li>`;
+const mbtn=m=>`<a class="map" href="${esc(m[1])}" target="_blank" rel="noopener">${m[2]?go:pin} ${esc(m[0])}</a>`;
+document.getElementById('days').innerHTML=days.map(d=>`
+<section class="band day" id="${d.id}"><div class="wrap">
+  <div class="dhead"><h2><small>${esc(d.date)}</small>${esc(d.name)}</h2>
+  ${d.plans?'':`<a class="routebtn" href="${esc(multi(d.route))}" target="_blank" rel="noopener">看當天路線圖</a>`}</div>
+  <p class="lead">${esc(d.lead)}</p>
+  ${(d.plans||[d]).map(p=>`${p.title?`<div class="plan"><h3>${esc(p.title)}</h3><a class="routebtn" href="${esc(multi(p.route))}" target="_blank" rel="noopener">看路線圖</a></div>`:''}
+  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+  <ol class="sched">${p.items.map(li).join('')}</ol>`).join('')}
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>
